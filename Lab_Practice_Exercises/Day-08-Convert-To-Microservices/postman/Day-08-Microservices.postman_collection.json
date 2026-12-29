@@ -1,0 +1,103 @@
+{
+  "info": {
+    "_postman_id": "d8f1b2c3-0008-4000-8000-000000000008",
+    "name": "Day 08 - Independent Microservices",
+    "description": "Tests Student Service (8081), Course Service (8082), and Marks Service (8083) independently.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Student Service (8081)",
+      "item": [
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/students"
+          }
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Meera Iyer\",\n  \"email\": \"meera.iyer@wipro.com\",\n  \"department\": \"CSE\",\n  \"courseId\": 1\n}"
+            },
+            "url": "http://localhost:8081/students"
+          }
+        },
+        {
+          "name": "Get Student By ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/students/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Course Service (8082)",
+      "item": [
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/courses"
+          }
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CS402\",\n  \"name\": \"Distributed Systems\",\n  \"department\": \"CSE\",\n  \"credits\": 4\n}"
+            },
+            "url": "http://localhost:8082/courses"
+          }
+        },
+        {
+          "name": "Get Course By ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/courses/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marks Service (8083)",
+      "item": [
+        {
+          "name": "Get All Marks",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/marks"
+          }
+        },
+        {
+          "name": "Record Marks",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"score\": 91.0,\n  \"semester\": \"Sem 6\"\n}"
+            },
+            "url": "http://localhost:8083/marks"
+          }
+        },
+        {
+          "name": "Get Marks By Student ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/marks/student/1"
+          }
+        }
+      ]
+    }
+  ]
+}

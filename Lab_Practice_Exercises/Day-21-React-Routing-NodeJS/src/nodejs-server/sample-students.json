@@ -1,0 +1,42 @@
+[
+  {
+    "id": 101,
+    "name": "Aarav Sharma",
+    "department": "Computer Science",
+    "semester": 6,
+    "email": "aarav.sharma@campus.edu",
+    "cgpa": 9.1
+  },
+  {
+    "id": 102,
+    "name": "Priya Nair",
+    "department": "Information Technology",
+    "semester": 6,
+    "email": "priya.nair@campus.edu",
+    "cgpa": 8.8
+  },
+  {
+    "id": 103,
+    "name": "Rohan Verma",
+    "department": "Electronics & Communication",
+    "semester": 4,
+    "email": "rohan.verma@campus.edu",
+    "cgpa": 8.4
+  },
+  {
+    "id": 104,
+    "name": "Sneha Kulkarni",
+    "department": "Computer Science",
+    "semester": 8,
+    "email": "sneha.kulkarni@campus.edu",
+    "cgpa": 9.4
+  },
+  {
+    "id": 105,
+    "name": "Karthik Reddy",
+    "department": "Data Science",
+    "semester": 6,
+    "email": "karthik.reddy@campus.edu",
+    "cgpa": 8.9
+  }
+]

@@ -1,0 +1,26 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 1.5rem; }
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  margin-bottom: 1.25rem;
+}
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  background: #0284c7;
+  color: #fff;
+}
+button.secondary { background: #e2e8f0; color: #1e293b; }
+button.danger { background: #dc2626; color: #fff; }

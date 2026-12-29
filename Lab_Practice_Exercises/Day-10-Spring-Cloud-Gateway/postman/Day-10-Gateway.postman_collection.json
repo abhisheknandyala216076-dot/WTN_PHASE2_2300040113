@@ -1,0 +1,91 @@
+{
+  "info": {
+    "_postman_id": "d10f1b2c-0010-4000-8000-000000000010",
+    "name": "Day 10 - Spring Cloud Gateway",
+    "description": "All microservice requests routed through API Gateway on http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Students via Gateway",
+      "item": [
+        {
+          "name": "GET All Students",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/students"
+          }
+        },
+        {
+          "name": "GET Student Details (Composite via Feign)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/students/1/details"
+          }
+        },
+        {
+          "name": "POST Register Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Karthik Reddy\",\n  \"email\": \"karthik.reddy@wipro.com\",\n  \"department\": \"CSE\",\n  \"courseId\": 1\n}"
+            },
+            "url": "http://localhost:8080/api/students"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses via Gateway",
+      "item": [
+        {
+          "name": "GET All Courses",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/courses"
+          }
+        },
+        {
+          "name": "GET Course By ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/courses/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marks via Gateway",
+      "item": [
+        {
+          "name": "GET All Marks",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/marks"
+          }
+        },
+        {
+          "name": "GET Marks By Student ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/marks/student/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gateway Actuator",
+      "item": [
+        {
+          "name": "Inspect Active Routes",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/actuator/gateway/routes"
+          }
+        }
+      ]
+    }
+  ]
+}

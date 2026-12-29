@@ -1,0 +1,11 @@
+{
+  "name": "day-21-nodejs-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js core concepts and native HTTP JSON server exercises for Day 21",
+  "scripts": {
+    "basic": "node basic-http-server.js",
+    "core": "node node-core-concepts.js",
+    "start": "node student-json-server.js"
+  }
+}

@@ -1,0 +1,12 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: #f4f5f7;
+}
+.spacer {
+  flex: 1 1 auto;
+}
+.full-width {
+  width: 100%;
+}

@@ -1,0 +1,78 @@
+{
+  "info": {
+    "_postman_id": "d13f1b2c-0013-4000-8000-000000000013",
+    "name": "Day 13 - Backend Mini Project (Full Stack Ready)",
+    "description": "End-to-end collection covering API Gateway (8080), Eureka, Resilience4J simulation, Kafka registration event, and Actuator endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Students (via Gateway 8080)",
+      "item": [
+        { "name": "List All Students", "request": { "method": "GET", "url": "http://localhost:8080/api/students" } },
+        { "name": "Get Student Composite Details", "request": { "method": "GET", "url": "http://localhost:8080/api/students/1/details" } },
+        {
+          "name": "Register Student (Triggers Kafka Event)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sneha Patel\",\n  \"email\": \"sneha.patel@wipro.com\",\n  \"department\": \"IT\",\n  \"courseId\": 4\n}"
+            },
+            "url": "http://localhost:8080/api/students"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav.sharma@wipro.com\",\n  \"department\": \"CSE\",\n  \"courseId\": 3\n}"
+            },
+            "url": "http://localhost:8080/api/students/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Courses & Failure Simulation",
+      "item": [
+        { "name": "List All Courses", "request": { "method": "GET", "url": "http://localhost:8080/api/courses" } },
+        { "name": "Get Course By ID", "request": { "method": "GET", "url": "http://localhost:8080/api/courses/1" } },
+        { "name": "Enable Failure Simulation", "request": { "method": "POST", "url": "http://localhost:8080/api/courses/simulate-failure?enabled=true" } },
+        { "name": "Disable Failure Simulation", "request": { "method": "POST", "url": "http://localhost:8080/api/courses/simulate-failure?enabled=false" } }
+      ]
+    },
+    {
+      "name": "3. Marks (via Gateway 8080)",
+      "item": [
+        { "name": "List All Marks", "request": { "method": "GET", "url": "http://localhost:8080/api/marks" } },
+        { "name": "Get Marks By Student ID", "request": { "method": "GET", "url": "http://localhost:8080/api/marks/student/1" } },
+        {
+          "name": "Record Marks",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"score\": 94.0,\n  \"semester\": \"Sem 6\"\n}"
+            },
+            "url": "http://localhost:8080/api/marks"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Observability & Actuator",
+      "item": [
+        { "name": "Gateway Active Routes", "request": { "method": "GET", "url": "http://localhost:8080/actuator/gateway/routes" } },
+        { "name": "Student Service Health", "request": { "method": "GET", "url": "http://localhost:8081/actuator/health" } },
+        { "name": "Student Circuit Breakers", "request": { "method": "GET", "url": "http://localhost:8081/actuator/circuitbreakers" } },
+        { "name": "Student Circuit Breaker Events", "request": { "method": "GET", "url": "http://localhost:8081/actuator/circuitbreakerevents" } }
+      ]
+    }
+  ]
+}

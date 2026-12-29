@@ -1,0 +1,113 @@
+<div class="grid">
+  <!-- Student Profile Card: Interpolation + Property Binding -->
+  <section class="card profile-card">
+    <div class="profile-header">
+      <img
+        class="avatar"
+        [src]="avatarUrl"
+        [alt]="studentName + ' profile avatar'"
+        [title]="avatarTitle"
+      />
+      <div>
+        <h2>{{ studentName }}</h2>
+        <p class="muted">{{ studentId }} &middot; {{ department }}</p>
+        <span class="pill" [class.inactive]="!isEnrolled">
+          {{ isEnrolled ? 'Active Enrollment' : 'Inactive' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="info-list">
+      <div><strong>Email:</strong> {{ email }}</div>
+      <div><strong>Semester:</strong> {{ semester }}</div>
+      <div><strong>Marks:</strong> {{ marks }}/100 (Grade: <strong>{{ grade }}</strong>)</div>
+      <div><strong>Bio:</strong> {{ bio }}</div>
+      <div><strong>Status:</strong> {{ statusMessage }}</div>
+      <div><strong>Button Clicks:</strong> {{ clickCount }}</div>
+    </div>
+
+    <div class="btn-row">
+      <button (click)="incrementMarks()" [disabled]="marks >= 100">+1 Mark</button>
+      <button (click)="decrementMarks()" [disabled]="marks <= 0">-1 Mark</button>
+      <button class="secondary" (click)="toggleEditMode()">
+        {{ isEditable ? 'Lock Editor' : 'Unlock Editor' }}
+      </button>
+      <button class="secondary" (click)="resetProfile()">Reset</button>
+    </div>
+
+    <hr />
+
+    <h3>Skills (Event Binding: <code>(keyup.enter)</code> &amp; <code>(click)</code>)</h3>
+    <div class="skill-input-row">
+      <input
+        type="text"
+        placeholder="Type a skill &amp; press Enter"
+        [(ngModel)]="newSkill"
+        (keyup.enter)="addSkill()"
+        [disabled]="!isEditable"
+      />
+      <button (click)="addSkill()" [disabled]="!isEditable || !newSkill.trim()">Add</button>
+    </div>
+    <div class="skills">
+      @for (skill of skills; track skill; let i = $index) {
+        <span class="skill-chip">
+          {{ skill }}
+          <button class="chip-remove" (click)="removeSkill(i)" [title]="'Remove ' + skill">&times;</button>
+        </span>
+      }
+    </div>
+  </section>
+
+  <!-- Two-Way Binding Editor Form -->
+  <section class="card">
+    <h2>Edit Profile (Two-Way Binding <code>[(ngModel)]</code>)</h2>
+    <div class="form-grid">
+      <label>
+        Full Name
+        <input type="text" [(ngModel)]="studentName" [disabled]="!isEditable" />
+      </label>
+      <label>
+        Email
+        <input type="email" [(ngModel)]="email" [disabled]="!isEditable" />
+      </label>
+      <label>
+        Department
+        <select [(ngModel)]="department" [disabled]="!isEditable">
+          <option value="Computer Science">Computer Science</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Information Technology">Information Technology</option>
+          <option value="Mechanical">Mechanical</option>
+        </select>
+      </label>
+      <label>
+        Semester (1&ndash;8)
+        <input type="number" min="1" max="8" [(ngModel)]="semester" [disabled]="!isEditable" />
+      </label>
+      <label>
+        Marks (0&ndash;100)
+        <input type="number" min="0" max="100" [(ngModel)]="marks" [disabled]="!isEditable" />
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="isEnrolled" [disabled]="!isEditable" />
+        Currently Enrolled
+      </label>
+      <label class="full-width">
+        Bio
+        <textarea rows="3" [(ngModel)]="bio" [disabled]="!isEditable"></textarea>
+      </label>
+    </div>
+
+    <hr />
+
+    <h3>Live Input Event Binding <code>(input)</code></h3>
+    <input
+      type="text"
+      class="full-input"
+      placeholder="Type a quick remark here..."
+      (input)="onNoteInput($event)"
+    />
+    <p class="live-preview">
+      Mirrored via <code>(input)</code>: <strong>{{ liveNote || '(nothing typed yet)' }}</strong>
+    </p>
+  </section>
+</div>

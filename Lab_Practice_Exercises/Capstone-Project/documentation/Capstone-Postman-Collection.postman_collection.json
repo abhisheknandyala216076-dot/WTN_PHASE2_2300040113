@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "WTN Capstone Project — Full Stack Microservices",
+    "_postman_id": "wtn-capstone-collection-2026",
+    "description": "Covers JWT authentication, authorized & unauthorized RBAC tests, Students/Courses/Marks CRUD, Kafka notification verification, and Resilience4J fallback test.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "adminToken", "value": "" },
+    { "key": "studentToken", "value": "" },
+    { "key": "studentId", "value": "1" },
+    { "key": "courseId", "value": "1" },
+    { "key": "markId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & JWT",
+      "item": [
+        {
+          "name": "Login as ADMIN (captures adminToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('adminToken', json.token);",
+                  "pm.test('Role is ROLE_ADMIN', () => pm.expect(json.role).to.eql('ROLE_ADMIN'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login as STUDENT (captures studentToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('studentToken', json.token);",
+                  "if (json.studentId) pm.collectionVariables.set('studentId', json.studentId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"aarav\",\n  \"password\": \"student123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Register New Student (triggers Kafka event)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"kavya_demo\",\n  \"email\": \"kavya.demo@capstone.edu\",\n  \"password\": \"student123\",\n  \"firstName\": \"Kavya\",\n  \"lastName\": \"Menon\",\n  \"phone\": \"9876543219\",\n  \"department\": \"Computer Science\",\n  \"semester\": 4\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Unauthorized Check — No Token (Expect 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('Status 401', () => pm.response.to.have.status(401));"] }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "RBAC Check — STUDENT creating course (Expect 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('Status 403', () => pm.response.to.have.status(403));"] }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"HACK101\",\n  \"title\": \"Unauthorized Course\",\n  \"department\": \"CS\",\n  \"credits\": 3,\n  \"facultyName\": \"Unknown\",\n  \"semester\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/courses"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Students & Dashboard Fallback",
+      "item": [
+        {
+          "name": "Get All Students (ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Create Student (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Ananya\",\n  \"lastName\": \"Desai\",\n  \"email\": \"ananya.desai@capstone.edu\",\n  \"phone\": \"9876543255\",\n  \"department\": \"Data Science\",\n  \"semester\": 3\n}"
+            },
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Get Student Dashboard (Feign + Resilience4J Fallback Test)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students/{{studentId}}/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Courses CRUD",
+      "item": [
+        {
+          "name": "List All Courses",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "Create Course (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS505\",\n  \"title\": \"Distributed Systems\",\n  \"description\": \"Consensus algorithms and fault tolerance.\",\n  \"department\": \"Computer Science\",\n  \"credits\": 4,\n  \"facultyName\": \"Dr. Vikram Mehta\",\n  \"semester\": 6,\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "Update Course (ADMIN)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS501\",\n  \"title\": \"Full Stack Microservices (Updated)\",\n  \"description\": \"Spring Boot 3, Spring Cloud, React 18, JWT, Kafka.\",\n  \"department\": \"Computer Science\",\n  \"credits\": 4,\n  \"facultyName\": \"Dr. Vikram Mehta\",\n  \"semester\": 5,\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/courses/{{courseId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Marks & Kafka Notifications",
+      "item": [
+        {
+          "name": "Get All Marks (ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/marks"
+          }
+        },
+        {
+          "name": "Get My Marks (STUDENT)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/marks/my"
+          }
+        },
+        {
+          "name": "Get Marks Summary (GPA / Pass-Fail)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/marks/summary"
+          }
+        },
+        {
+          "name": "Record Marks (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"studentCode\": \"STU-2026-001\",\n  \"studentEmail\": \"aarav@capstone.edu\",\n  \"courseId\": 4,\n  \"courseCode\": \"IT501\",\n  \"courseTitle\": \"Web Security & Cryptography\",\n  \"marksObtained\": 89.0,\n  \"maxMarks\": 100.0,\n  \"semester\": 5,\n  \"examType\": \"FINAL\"\n}"
+            },
+            "url": "{{baseUrl}}/api/marks"
+          }
+        },
+        {
+          "name": "List Notifications (Verify Kafka Welcome & Marks Events)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/notifications"
+          }
+        }
+      ]
+    }
+  ]
+}

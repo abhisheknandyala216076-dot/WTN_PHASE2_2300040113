@@ -1,0 +1,28 @@
+﻿=== 1. Built-in Modules (os & path) ===
+Platform: win32 | Arch: x64
+Node Version: v22.17.1
+Resolved demo file path: C:\Users\abhis\.gemini\antigravity\scratch\WTN-FullStack-Practice\Day-21-React-Routing-NodeJS\src\nodejs-server\temp-demo\student-log.txt
+
+=== 2. Buffers ===
+Buffer length (bytes): 38
+Buffer hex preview: 576970726f2054616c656e74
+Buffer decoded UTF-8: Wipro TalentNext - Node.js Buffer Demo
+
+=== 3. File System (fs) ===
+Wrote file: student-log.txt
+Read file contents:
+Student Log Entry 1: Aarav Sharma - CSE
+Student Log Entry 2: Priya Nair - IT
+Student Log Entry 3: Sneha Kulkarni - CSE
+Generated at: 2026-12-25T16:23:27.286Z
+
+=== 4. Streams (Readable -> Writable pipe) ===
+Chunk #1 (32 chars): "Student Log Entry 1: Aarav Sharm"
+Chunk #2 (32 chars): "a - CSE\nStudent Log Entry 2: Pri"
+Chunk #3 (32 chars): "ya Nair - IT\nStudent Log Entry 3"
+Chunk #4 (32 chars): ": Sneha Kulkarni - CSE\nGenerated"
+Chunk #5 (29 chars): " at: 2026-12-25T16:23:27.286Z"
+Stream copy complete -> student-log-copy.txt
+Copied file size (bytes): 157
+Cleaned up temporary demo directory.
+

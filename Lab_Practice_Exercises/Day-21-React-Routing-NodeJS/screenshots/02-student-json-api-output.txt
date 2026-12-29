@@ -1,0 +1,23 @@
+﻿$ curl http://localhost:3001/health
+{
+    "status":  "UP",
+    "timestamp":  "2026-12-25T16:24:10.617Z"
+}
+
+$ curl http://localhost:3001/api/students/101
+{
+    "id":  101,
+    "name":  "Aarav Sharma",
+    "department":  "Computer Science",
+    "semester":  6,
+    "email":  "aarav.sharma@campus.edu",
+    "cgpa":  9.1
+}
+
+$ curl http://localhost:3001/api/students
+Total students returned: 5
+  - [101] Aarav Sharma | Computer Science | Sem 6 | CGPA 9.1
+  - [102] Priya Nair | Information Technology | Sem 6 | CGPA 8.8
+  - [103] Rohan Verma | Electronics & Communication | Sem 4 | CGPA 8.4
+  - [104] Sneha Kulkarni | Computer Science | Sem 8 | CGPA 9.4
+  - [105] Karthik Reddy | Data Science | Sem 6 | CGPA 8.9

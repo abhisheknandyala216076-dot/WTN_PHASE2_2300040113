@@ -1,0 +1,17 @@
+{
+  "name": "day-24-typescript",
+  "version": "1.0.0",
+  "description": "Day 24 - TypeScript Fundamentals (Variables, Types, Classes, Inheritance, Interfaces, Student Array Operations)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.2"
+  }
+}

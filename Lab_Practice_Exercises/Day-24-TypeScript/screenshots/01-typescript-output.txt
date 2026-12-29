@@ -1,0 +1,109 @@
+﻿$ npm run build
+> day-24-typescript@1.0.0 build
+> tsc
+
+$ node dist/index.js
+****************************************
+Day 24: TypeScript Fundamentals Lab
+****************************************
+
+========================================
+EXERCISE 1: TypeScript Basics
+========================================
+Name: Aarav Sharma (Age: 21)
+College: National Institute of Technology | Dept: CSE | Semester: Sixth (6)
+Enrolled: true | Scholarship: ₹15000 | Middle Name: N/A
+Tuple [id, name, active]: [101, Aarav Sharma, true]
+
+--- Subjects & Marks (for loop) ---
+  1. Data Structures: 92/100
+  2. DBMS: 85/100
+  3. Operating Systems: 78/100
+  4. Computer Networks: 88/100
+  5. Angular: 95/100
+
+Total: 438/500
+Average: 87.6%
+Grade: A (Distinction)
+
+--- Subjects scoring >= 88 (while loop) ---
+  ★ Data Structures -> 92
+  ★ Computer Networks -> 88
+  ★ Angular -> 95
+High-scoring subject count: 3
+Result Status: Passed with Distinction
+
+========================================
+EXERCISE 2: Student Class
+========================================
+[#101] Aarav Sharma | CSE | Marks: 92 | Grade: A+ | Active
+    Email: aarav@example.edu | Passed: Yes
+[#102] Priya Nair | ECE | Marks: 78 | Grade: B | Active
+    Email: priya@example.edu | Passed: Yes
+Updated marks for Priya Nair -> 86 (Grade: A)
+Total Student instances created so far: 2
+
+========================================
+EXERCISE 3: Inheritance Hierarchy
+========================================
+[Person] Hi, I am Dr. Meera Iyer (Age: 44, Email: meera.iyer@example.edu).
+[Undergraduate Student] Hi, I am Rohan Verma (Age: 20, Email: rohan@example.edu). I am a Undergraduate Student [CS202401] in CSE with CGPA 8.90.
+    Honors Eligible: Yes
+[Graduate Student] Hi, I am Ananya Kulkarni (Age: 24, Email: ananya@example.edu). I am a Graduate Student [PG202405] in AI & DS with CGPA 9.40. Thesis: "Lightweight Transformers for Edge Devices" (Advisor: Dr. Meera Iyer).
+    Honors Eligible: Yes
+
+========================================
+EXERCISE 4: Interfaces & Implementation
+========================================
+Vikram Desai (IT) | Marks: 89 | Grade: A | Passed: true | Credits: 11
+Enrolled Courses:
+  - CS401 - TypeScript & Angular (4 cr, Prof. Suresh Rao)
+  - CS402 - Spring Boot Microservices (4 cr, Prof. Kavitha Menon)
+  - CS403 - Advanced DBMS (3 cr, Prof. Rajesh Nair)
+Result check -> Vikram Desai: 89/100 => A (PASS)
+
+========================================
+EXERCISE 5: Student Array Operations
+========================================
+
+--- All Students ---
+  [#201] Aarav Sharma | CSE | Marks: 92 | Grade: A+ | Active
+  [#202] Diya Patel | ECE | Marks: 84 | Grade: A | Active
+  [#203] Kabir Mehta | CSE | Marks: 76 | Grade: B | Active
+  [#204] Sneha Reddy | IT | Marks: 95 | Grade: A+ | Active
+  [#205] Rohan Verma | MECH | Marks: 48 | Grade: F | Inactive
+  [#206] Meera Joshi | ECE | Marks: 88 | Grade: A | Active
+  [#207] Arjun Nair | CSE | Marks: 81 | Grade: A | Active
+
+--- CSE Department Students (3) ---
+  Aarav Sharma: 92
+  Kabir Mehta: 76
+  Arjun Nair: 81
+
+Passed: 6 | Failed: 1
+
+--- Ranking (Highest to Lowest Marks) ---
+  #1 Sneha Reddy (IT) - 95 [A+]
+  #2 Aarav Sharma (CSE) - 92 [A+]
+  #3 Meera Joshi (ECE) - 88 [A]
+  #4 Diya Patel (ECE) - 84 [A]
+  #5 Arjun Nair (CSE) - 81 [A]
+  #6 Kabir Mehta (CSE) - 76 [B]
+  #7 Rohan Verma (MECH) - 48 [F]
+
+--- Alphabetical Names ---
+  Aarav Sharma, Arjun Nair, Diya Patel, Kabir Mehta, Meera Joshi, Rohan Verma, Sneha Reddy
+
+--- Class Statistics ---
+  Total Students : 7
+  Average Marks  : 80.57
+  Topper         : Sneha Reddy (95)
+  Lowest         : Rohan Verma (48)
+
+--- Department-wise Average ---
+  CSE: 83.00 (3 students)
+  ECE: 86.00 (2 students)
+  IT: 95.00 (1 student)
+  MECH: 48.00 (1 student)
+
+All Day 24 TypeScript exercises completed successfully!

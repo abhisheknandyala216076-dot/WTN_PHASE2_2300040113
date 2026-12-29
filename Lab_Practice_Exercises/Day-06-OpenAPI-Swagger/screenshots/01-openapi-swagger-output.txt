@@ -1,0 +1,16 @@
+﻿$ GET http://localhost:18086/swagger-ui/index.html -> HTTP 200 OK (734 bytes)
+$ GET http://localhost:18086/v3/api-docs
+OpenAPI Version: 3.0.1
+Title: Student Management REST API v1.0.0
+Description: Interactive OpenAPI 3 documentation for the Wipro TalentNext Student Management API.
+
+=== Documented Paths & Operations ===
+  GET    /api/students/{id}     -> Get student by ID
+  PUT    /api/students/{id}     -> Update an existing student
+  DELETE /api/students/{id}     -> Delete a student
+  GET    /api/students          -> List all students
+  POST   /api/students          -> Create a new student
+
+=== Documented Schemas ===
+  - Student: Student profile and academic marks payload
+  - ErrorResponse: Standardized error response format

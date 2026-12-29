@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Day 01 - Student REST API",
+    "description": "CRUD verification collection for Day 01 Spring REST Fundamentals lab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "List All Students",
+      "request": { "method": "GET", "url": "{{baseUrl}}/students" }
+    },
+    {
+      "name": "Get Student By ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/students/101" }
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Meera Iyer\",\n  \"department\": \"CSE\",\n  \"email\": \"meera.iyer@campus.edu\",\n  \"marks\": 91.5\n}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"AI-DS\",\n  \"email\": \"aarav.sharma@campus.edu\",\n  \"marks\": 93.0\n}"
+        },
+        "url": "{{baseUrl}}/students/101"
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/students/105" }
+    }
+  ]
+}

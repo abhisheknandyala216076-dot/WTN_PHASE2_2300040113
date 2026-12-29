@@ -1,0 +1,155 @@
+<div class="shell">
+  <!-- Top App Bar (MatToolbar) -->
+  <mat-toolbar color="primary" class="topbar">
+    <button mat-icon-button type="button" (click)="drawer.toggle()" aria-label="Toggle sidenav">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span>Student Management Dashboard</span>
+    <span class="spacer"></span>
+    <button mat-raised-button color="accent" type="button" (click)="openAddDialog()">
+      <mat-icon>person_add</mat-icon>
+      Add Student
+    </button>
+  </mat-toolbar>
+
+  <!-- Sidenav Layout (MatSidenav) -->
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer mode="side" opened class="sidenav">
+      <mat-nav-list>
+        <a mat-list-item (click)="activeSection = 'dashboard'" [class.active-nav]="activeSection === 'dashboard'">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+        <a mat-list-item (click)="activeSection = 'students'" [class.active-nav]="activeSection === 'students'">
+          <mat-icon matListItemIcon>school</mat-icon>
+          <span matListItemTitle>Students Table</span>
+        </a>
+        <a mat-list-item (click)="openAddDialog()">
+          <mat-icon matListItemIcon>add_circle</mat-icon>
+          <span matListItemTitle>Add Student</span>
+        </a>
+        <a mat-list-item (click)="loadStudents()">
+          <mat-icon matListItemIcon>refresh</mat-icon>
+          <span matListItemTitle>Refresh API</span>
+        </a>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      @if (loading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      @if (errorMessage) {
+        <mat-card class="error-card">
+          <mat-card-content class="error-content">
+            <mat-icon color="warn">error_outline</mat-icon>
+            <span>{{ errorMessage }}</span>
+            <span class="spacer"></span>
+            <button mat-button color="warn" type="button" (click)="loadStudents()">Retry</button>
+          </mat-card-content>
+        </mat-card>
+      }
+
+      <!-- Summary KPIs -->
+      @if (activeSection === 'dashboard') {
+        <div class="stats-grid">
+          <mat-card class="stat-card">
+            <mat-card-subtitle>Total Students</mat-card-subtitle>
+            <div class="stat-value">{{ totalStudents }}</div>
+          </mat-card>
+          <mat-card class="stat-card">
+            <mat-card-subtitle>Average Marks</mat-card-subtitle>
+            <div class="stat-value">{{ averageMarks }}</div>
+          </mat-card>
+          <mat-card class="stat-card">
+            <mat-card-subtitle>Passed (&ge; 50)</mat-card-subtitle>
+            <div class="stat-value">{{ passedCount }}</div>
+          </mat-card>
+        </div>
+      }
+
+      <!-- Students Data Table (MatTable + MatSort + MatPaginator + MatFormField/MatInput) -->
+      <mat-card class="table-card">
+        <div class="table-toolbar">
+          <h2>Students Directory</h2>
+          <mat-form-field appearance="outline" class="search-field" subscriptSizing="dynamic">
+            <mat-label>Search students</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Name, roll no, dept..." />
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="table-wrap">
+          <table mat-table [dataSource]="dataSource" matSort class="full-width">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+              <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="rollNumber">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Roll No</th>
+              <td mat-cell *matCellDef="let row">{{ row.rollNumber }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+              <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+              <td mat-cell *matCellDef="let row">{{ row.email }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="department">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+              <td mat-cell *matCellDef="let row">{{ row.department }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="marks">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Marks</th>
+              <td mat-cell *matCellDef="let row">{{ row.marks }}/100</td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let row">
+                <button
+                  mat-icon-button
+                  color="primary"
+                  type="button"
+                  matTooltip="Edit Student"
+                  (click)="openEditDialog(row)"
+                >
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  color="warn"
+                  type="button"
+                  matTooltip="Delete Student"
+                  (click)="openDeleteDialog(row)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            <tr class="mat-row" *matNoDataRow>
+              <td class="mat-cell empty-cell" [attr.colspan]="displayedColumns.length">
+                No students found matching the filter.
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <mat-paginator [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons aria-label="Select page of students">
+        </mat-paginator>
+      </mat-card>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
