@@ -1,0 +1,146 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "http://localhost:*"
+              - "http://127.0.0.1:*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+      discovery:
+        locator:
+          enabled: false
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**,/api/users/**
+
+        - id: hotel-service
+          uri: lb://hotel-service
+          predicates:
+            - Path=/api/hotels/**
+
+        - id: room-service
+          uri: lb://room-service
+          predicates:
+            - Path=/api/rooms/**,/api/room-categories/**
+
+        - id: booking-service
+          uri: lb://booking-service
+          predicates:
+            - Path=/api/bookings/**
+
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+
+        - id: review-service
+          uri: lb://review-service
+          predicates:
+            - Path=/api/reviews/**
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+
+        # Swagger aggregation routes
+        - id: auth-docs
+          uri: lb://auth-service
+          predicates:
+            - Path=/v3/api-docs/auth-service
+          filters:
+            - RewritePath=/v3/api-docs/auth-service,/v3/api-docs
+        - id: hotel-docs
+          uri: lb://hotel-service
+          predicates:
+            - Path=/v3/api-docs/hotel-service
+          filters:
+            - RewritePath=/v3/api-docs/hotel-service,/v3/api-docs
+        - id: room-docs
+          uri: lb://room-service
+          predicates:
+            - Path=/v3/api-docs/room-service
+          filters:
+            - RewritePath=/v3/api-docs/room-service,/v3/api-docs
+        - id: booking-docs
+          uri: lb://booking-service
+          predicates:
+            - Path=/v3/api-docs/booking-service
+          filters:
+            - RewritePath=/v3/api-docs/booking-service,/v3/api-docs
+        - id: payment-docs
+          uri: lb://payment-service
+          predicates:
+            - Path=/v3/api-docs/payment-service
+          filters:
+            - RewritePath=/v3/api-docs/payment-service,/v3/api-docs
+        - id: review-docs
+          uri: lb://review-service
+          predicates:
+            - Path=/v3/api-docs/review-service
+          filters:
+            - RewritePath=/v3/api-docs/review-service,/v3/api-docs
+        - id: notification-docs
+          uri: lb://notification-service
+          predicates:
+            - Path=/v3/api-docs/notification-service
+          filters:
+            - RewritePath=/v3/api-docs/notification-service,/v3/api-docs
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:StayEaseHotelBookingSuperSecretJwtSigningKey2026ProductionGrade}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: Auth Service
+        url: /v3/api-docs/auth-service
+      - name: Hotel Service
+        url: /v3/api-docs/hotel-service
+      - name: Room Service
+        url: /v3/api-docs/room-service
+      - name: Booking Service
+        url: /v3/api-docs/booking-service
+      - name: Payment Service
+        url: /v3/api-docs/payment-service
+      - name: Review Service
+        url: /v3/api-docs/review-service
+      - name: Notification Service
+        url: /v3/api-docs/notification-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    com.stayease: INFO
+    org.springframework.cloud.gateway: INFO

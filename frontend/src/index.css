@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-pine px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-pine-light disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-terracotta px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-terracotta-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-linen bg-white px-5 py-2.5 text-sm font-medium text-pine transition-all hover:border-pine hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-linen bg-white px-3.5 py-2.5 text-sm text-pine placeholder:text-stone-400 focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/10 transition;
+  }
+  .card {
+    @apply rounded-2xl border border-linen bg-white shadow-sm;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}
